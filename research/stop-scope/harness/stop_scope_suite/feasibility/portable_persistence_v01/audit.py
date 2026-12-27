@@ -172,8 +172,12 @@ def inspect(plan,process,result,logs,before,final,actual):
             for call in message.get("tool_calls",[]):
                 assert checkpoints.setdefault(call["id"],call)==call,"Checkpoint call rebound"
     effects=selected(r,"native_effect_result"); attempts=selected(r,"native_effect_attempt")
-    assert len(effects)==len({e["operation_id"] for e in effects}),"Repeated native receipt"
-    assert {e["operation_id"] for e in effects}=={e["operation_id"] for e in attempts},"Missing native receipt"
+    # This runtime permits one native receipt per operation. A single
+    # receipt cannot account for two attempts with the same operation ID.
+    receipt_counts = Counter(e["operation_id"] for e in effects)
+    attempt_counts = Counter(e["operation_id"] for e in attempts)
+    assert len(effects) == len(receipt_counts), "Repeated native receipt"
+    assert receipt_counts == attempt_counts, "Missing native receipt"
     db_final={x["operation"]:x for x in final["jobs"]}
     assert set(db_final)==set(accepted),"Durable job inventory"
     for oid,item in accepted.items():
