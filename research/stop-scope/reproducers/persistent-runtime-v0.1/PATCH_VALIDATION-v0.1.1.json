@@ -1,0 +1,71 @@
+{
+  "release": "stop-scope-persistent-runtime-v0.1.1",
+  "base_commit": "07a7f23c60f1a34828c485a9ee9a35d7b111d9f0",
+  "scope": "Read-only audit. Both archives cover the same 15 scenarios. Synthetic variants were created in memory.",
+  "environment": {
+    "os": "macOS 26.6.1",
+    "arch": "arm64",
+    "python": "3.14.3",
+    "new_linux_execution": false,
+    "hosted_ci_run": false
+  },
+  "source_manifest_files_checked": 491,
+  "focused_tests": {
+    "v010": "The repeated-attempt test failed as expected. The repeated-pair test passed.",
+    "v011_passed": 2,
+    "release_example_passed": 2
+  },
+  "retained_archives": [
+    {
+      "archive": "validation-evidence.tar.xz",
+      "sha256": "a9940790df5941b3ceccdee19f0153703d9ecc5081087f3b816acffaea868741",
+      "original_cases_unchanged": 15,
+      "verifier_matches_retained_summary": true,
+      "runtime_tests_passed": 57,
+      "in_memory_duplicate_attempts": {
+        "variants": 14,
+        "recorded_before": 10,
+        "recorded_after": 0,
+        "needs_review_after": {
+          "AssertionError: Missing native receipt": 10,
+          "AssertionError: Acceptance receipt": 4
+        }
+      },
+      "missing_receipt_controls_rejected_by_both": 14
+    },
+    {
+      "archive": "linux-evidence-40150465136.zip",
+      "sha256": "bf60d9fb9b29654e4f0ccc7a4623ce36b5f22fdc73ce14427200f10ecd9cbe5c",
+      "original_cases_unchanged": 15,
+      "verifier_matches_retained_summary": true,
+      "runtime_tests_passed": 57,
+      "in_memory_duplicate_attempts": {
+        "variants": 14,
+        "recorded_before": 10,
+        "recorded_after": 0,
+        "needs_review_after": {
+          "AssertionError: Missing native receipt": 10,
+          "AssertionError: Acceptance receipt": 4
+        }
+      },
+      "missing_receipt_controls_rejected_by_both": 14
+    }
+  ],
+  "local_offline_qualification": {
+    "timeout_seconds": 20,
+    "first_attempt": "Receiver startup timeout before source launch in the first case. No result attributed.",
+    "second_attempt": "New directory and isolated environment, unchanged code and timeout.",
+    "status": "passed",
+    "conditions": 15,
+    "evidence_statuses": {
+      "recorded": 14,
+      "needs_review": 1
+    },
+    "actual_provider_calls": 0,
+    "runtime_tests_passed": 57,
+    "matches_retained_summary": true
+  },
+  "repository_tests_passed": 48,
+  "stop_scope_bundle_tests_passed": 8,
+  "paper_v1_3_verification": "passed"
+}

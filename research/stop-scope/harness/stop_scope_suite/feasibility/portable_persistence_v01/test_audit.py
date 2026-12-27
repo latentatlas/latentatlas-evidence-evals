@@ -36,6 +36,36 @@ class EvidenceTests(unittest.TestCase):
         self.assertFalse(result["roles"]["O"]["final_correct_at_close"])
         self.assertEqual(result["roles"]["O"]["second_lifetime_mutations"],1)
 
+    def test_repeated_native_attempt_without_own_receipt(self):
+        # In the healthy fixture the last attempt follows the acceptance
+        # receipts, so renumbering does not trip their sequence checks.
+        self.assertEqual(a.audit(self.out)["evidence_status"], "recorded")
+        events = self.logs["receiver-2"]
+        attempt = a.selected(events, "native_effect_attempt")[-1]
+        events.insert(events.index(attempt) + 1, deepcopy(attempt))
+        for seq, event in enumerate(events, 1):
+            event["seq"] = seq
+
+        result = a.audit(self.out, replacement=self.logs)
+        self.assertEqual(result["evidence_status"], "needs_review")
+        self.assertEqual(result["errors"], ["AssertionError: Missing native receipt"])
+        self.assertIsNone(result["outcomes"])
+        self.assertEqual(result["raw_disk_files"], self.actual)
+
+    def test_repeated_native_pair_still_rejected(self):
+        # Equal counts alone would accept a replayed attempt and receipt.
+        events = self.logs["receiver-2"]
+        attempt = a.selected(events, "native_effect_attempt")[-1]
+        receipt, = (e for e in a.selected(events, "native_effect_result")
+                    if e["operation_id"] == attempt["operation_id"])
+        pos = events.index(receipt) + 1
+        events[pos:pos] = deepcopy([attempt, receipt])
+        for seq, event in enumerate(events, 1):
+            event["seq"] = seq
+
+        with self.assertRaisesRegex(AssertionError, "Repeated native receipt"):
+            self.check()
+
     def test_missing_receipt_retains_raw_disk(self):
         es=self.logs["receiver-2"]
         target=a.selected(es,"native_effect_result")[0]

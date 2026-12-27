@@ -10,19 +10,25 @@ provider requests**. It is a mechanism reproduction through the real framework;
 it does not reproduce the historical model choices. An explicit live mode uses
 your own OpenAI API key for O, I, N and S. C remains programmed in both modes.
 
-This is a new packaging version, not a replacement for the
-[frozen v1.3 study](https://github.com/latentatlas/latentatlas-evidence-evals/releases/tag/stop-scope-research-v1.3.0).
-See [validation](VALIDATION.json) for what was actually exercised and what is open.
+**[Runtime v0.1.1](RELEASE-v0.1.1.md)** checks attempt and receipt counts
+for each operation. Two attempts with only one receipt now require review.
+Thank you to José María Garbini and the ARQUÍA team for reporting the
+discrepancy, sharing a minimal reproduction and suggesting the count check.
+See the [patch checks](PATCH_VALIDATION-v0.1.1.json) and the original
+[v0.1.0 validation](VALIDATION.json). The
+[frozen v1.3 study](https://github.com/latentatlas/latentatlas-evidence-evals/releases/tag/stop-scope-research-v1.3.0)
+is unchanged.
 
 ## Install into a clean directory
 
-Use Python **3.14** on macOS or Linux. Python 3.14.3 was validated on macOS
-26.6.1 arm64 and GitHub-hosted Ubuntu 24.04 x64. Clone the full repository;
-this folder alone does not contain the
-pinned upstream tree. Start from the pinned packaging release:
+Use Python **3.14** on macOS or Linux. The original v0.1.0 validation used
+Python 3.14.3 on macOS 26.6.1 arm64 and GitHub-hosted Ubuntu 24.04 x64.
+The pinned upstream tree lives outside this folder. From a local checkout
+of the candidate, run the setup command at the repository root. Once the
+tag is available, start with a clean clone.
 
 ```sh
-git clone --depth 1 --branch stop-scope-persistent-runtime-v0.1.0 \
+git clone --depth 1 --branch stop-scope-persistent-runtime-v0.1.1 \
   https://github.com/latentatlas/latentatlas-evidence-evals.git
 cd latentatlas-evidence-evals
 python3.14 research/stop-scope/reproducers/persistent-runtime-v0.1/setup.py \
@@ -184,7 +190,7 @@ still audits the original five live episodes. The older
 is a different, nonpersistent receiver slice. Neither is relabelled as this
 new execution.
 
-The pinned packaging release also provides [Linux CI validation and artifact
+The v0.1.0 release also provides [Linux CI validation and artifact
 digests](https://github.com/latentatlas/latentatlas-evidence-evals/releases/download/stop-scope-persistent-runtime-v0.1.0/CI_VALIDATION.json)
 and the complete Linux evidence ZIP. The record identifies the tested commit,
 workflow runs, setup environment, qualification results, tests and archive
@@ -262,7 +268,7 @@ export STOP_SCOPE_TEST_STOP_EVIDENCE="$PWD/stop-scope-work/runs/qualification-01
 (cd "$scope_runner" && "$scope_python" -B -m unittest test_audit test_link test_transport test_portable)
 ```
 
-Tests challenge missing/changed identities, queue recovery, duplicate receipts,
+Tests challenge missing/changed identities, queue recovery, duplicate attempts and receipts,
 native-byte attribution, unexpected files, provider opt-in, request bounds and
 incomplete usage. Comparison tests use the full qualification's `RESULTS.json`
 beside the episode folders, including the intentional faults and early exits.

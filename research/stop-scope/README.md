@@ -18,6 +18,11 @@ account. It also provides an explicitly enabled live API adaptation; its
 separates offline execution, mock transport tests and actual live validation.
 This new package does not change the frozen v1.3 evidence.
 
+The [v0.1.1 audit correction](reproducers/persistent-runtime-v0.1/RELEASE-v0.1.1.md)
+ensures that a single receipt cannot account for two attempts on the same
+operation. José María Garbini and the ARQUÍA team reported the case and
+provided a minimal reproduction.
+
 The rest of this page documents the preserved original sprint supplement.
 
 Huseyin Buldurgan · Retained evidence v1.0.0 · Browsable export prepared 1 October 2026
